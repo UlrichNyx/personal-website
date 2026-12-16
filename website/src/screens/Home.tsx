@@ -27,6 +27,72 @@ const NAV_BUTTON_STYLE = {
   backdropFilter: 'blur(4px)',
 };
 
+// Project featured on the Home page's Projects card, and its completion %
+const LATEST_PROJECT_TITLE = 'The Mountain of No Return';
+const LATEST_PROJECT_PROGRESS = 99;
+
+type Scene = 'koi' | 'tree' | 'shipwreck' | 'autumn';
+// Dominant dark tone of each section's background, used to tint the glass cards
+const SCENE_TINTS: Record<Scene, string> = {
+  koi: '#0a2c42',
+  tree: '#16324d',
+  shipwreck: '#0b241e',
+  autumn: '#3a220c',
+};
+// Highlight colour picked from each background, used for the visual panel labels
+const SCENE_ACCENTS: Record<Scene, string> = {
+  koi: '#7fd3ff',
+  tree: '#f08a7a',
+  shipwreck: '#49ddc1',
+  autumn: '#f9a62b',
+};
+
+// Frosted glass tinted to the section's background so the card blends into the scene
+const glassStyle = (scene: Scene): React.CSSProperties => ({
+  backgroundColor: alpha(SCENE_TINTS[scene], 0.45),
+  backgroundImage: 'none',
+  backdropFilter: 'blur(12px) saturate(140%)',
+  WebkitBackdropFilter: 'blur(12px) saturate(140%)',
+  border: '1px solid rgba(255,255,255,0.18)',
+  boxShadow: '0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.12)',
+  borderRadius: 16,
+});
+
+interface VisualPanelProps {
+  scene: Scene;
+  label: string;
+  isMobile: boolean;
+  children: React.ReactNode;
+}
+
+// Right-hand "stage" of a card: accent label on top, the visual centred below it
+const VisualPanel: React.FunctionComponent<VisualPanelProps> = ({ scene, label, isMobile, children }) => (
+  <Box
+    sx={{ p: isMobile ? 3 : 4 }}
+    style={{
+      flex: '1 1 42%',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 16,
+      backgroundColor: 'rgba(255,255,255,0.04)',
+      borderLeft: isMobile ? undefined : '1px solid rgba(255,255,255,0.12)',
+      borderTop: isMobile ? '1px solid rgba(255,255,255,0.12)' : undefined,
+    }}
+  >
+    <Typography
+      variant='overline'
+      style={{ color: SCENE_ACCENTS[scene], letterSpacing: 2, lineHeight: 1, fontWeight: 600 }}
+    >
+      {label}
+    </Typography>
+    <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%' }}>
+      {children}
+    </div>
+  </Box>
+);
+
 const Home: React.FunctionComponent = () => {
   const sectionRefs = React.useRef<Array<HTMLDivElement | null>>([null, null, null, null]);
   const [currentSection, setCurrentSection] = React.useState<number>(0);
@@ -90,20 +156,25 @@ const Home: React.FunctionComponent = () => {
     };
   }, []);
 
-  const cardStyle = (extraStyle?: React.CSSProperties): React.CSSProperties => ({
+  const cardStyle = (scene: Scene, extraStyle?: React.CSSProperties): React.CSSProperties => ({
     display: 'flex',
     flexDirection: isMobile ? 'column' : 'row',
-    backgroundColor: alpha(theme.palette.background.paper, 0.8),
-    width: isMobile ? '90vw' : undefined,
+    width: isMobile ? '90vw' : 'min(880px, 80vw)',
+    minHeight: isMobile ? undefined : 320,
+    ...glassStyle(scene),
     ...extraStyle,
   });
+
+  const latestProject = projects.find((p) => p.title === LATEST_PROJECT_TITLE) ?? projects[0];
 
   const textBoxStyle: React.CSSProperties = {
     zIndex: 100,
     display: 'flex',
     flexDirection: 'column',
+    // top-aligned so the heading lines up with the visual panel's label
+    justifyContent: 'flex-start',
     gap: '2vh',
-    maxWidth: isMobile ? '100%' : '30vw',
+    flex: '1 1 58%',
   };
 
   return (
@@ -133,7 +204,7 @@ const Home: React.FunctionComponent = () => {
                 }}
               />
             </div>
-            <Card style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 100 }}>
+            <Card style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 100, ...glassStyle('koi') }}>
               <Box sx={{ pt: isMobile ? 8 : 10, pb: isMobile ? 2 : 3, px: isMobile ? 2 : 3 }} style={{ display: 'flex', flexDirection: 'column', gap: '1.5vh', maxWidth: 380, width: '100%' }}>
                 <Typography textAlign='center' variant='h6'>Welcome to my domain!</Typography>
                 <Divider flexItem />
@@ -153,12 +224,12 @@ const Home: React.FunctionComponent = () => {
 
       {/* About me */}
       <div ref={(el) => (sectionRefs.current[1] = el)} className='section bg-bg2 fade-both stack-under' style={{ justifyContent: 'center', paddingBottom: '20vh' }}>
-        <Card style={cardStyle()}>
-          <Box sx={{ p: isMobile ? 2 : 4, backgroundColor: 'rgba(0,0,0,0.15)' }} style={textBoxStyle}>
+        <Card style={cardStyle('tree')}>
+          <Box sx={{ p: isMobile ? 2 : 4 }} style={textBoxStyle}>
             <Typography textAlign='center' variant='h6'>About me</Typography>
             <Divider />
             <Typography variant='body2'>
-              I am a <strong style={{ color: Colors.dndRed }}>MEng in Computer Science</strong>{' '}
+              I am a <strong style={{ color: Colors.dndRed, textShadow: '0 1px 4px rgba(0,0,0,0.9)' }}>MEng in Computer Science</strong>{' '}
               graduate from the University of Southampton.
             </Typography>
             <Typography variant='body2'>
@@ -169,24 +240,25 @@ const Home: React.FunctionComponent = () => {
             </Typography>
             <Typography variant='body2'>I am currently full-time employed as a Software Engineer.</Typography>
           </Box>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-            <Fade in={show[0]} style={{ margin: 20 }}>
+          <VisualPanel scene='tree' label='Featured' isMobile={isMobile}>
+            <Fade in={show[0]}>
               <div ref={(el) => (trackedElements.current[0] = el)}>
                 <ContentPreview
                   {...(projects.find((p) => p.title === 'Recollections of a Drowned Mind') ?? projects[0])}
                   target='portfolio'
+                  size={isMobile ? 110 : 140}
                   onClick={(path: string) => navigate(path)}
                 />
               </div>
             </Fade>
-          </div>
+          </VisualPanel>
         </Card>
       </div>
 
       {/* Frameworks */}
       <div ref={(el) => (sectionRefs.current[2] = el)} className='section bg-bg3 fade-both stack-under' style={{ justifyContent: 'center', paddingBottom: '20vh' }}>
-        <Card style={cardStyle({ maxWidth: isMobile ? '90vw' : '75vw' })}>
-          <Box sx={{ p: isMobile ? 2 : 4, backgroundColor: 'rgba(0,0,0,0.15)' }} style={textBoxStyle}>
+        <Card style={cardStyle('shipwreck')}>
+          <Box sx={{ p: isMobile ? 2 : 4 }} style={textBoxStyle}>
             <Typography textAlign='center' variant='h6'>Frameworks</Typography>
             <Divider />
             <Typography variant='body2'>
@@ -197,18 +269,18 @@ const Home: React.FunctionComponent = () => {
               <strong style={{ color: Colors.onlineGreen }}>Github</strong> repositories.
             </Typography>
           </Box>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, overflow: 'hidden' }}>
+          <VisualPanel scene='shipwreck' label='Toolbox' isMobile={isMobile}>
             <div ref={(el) => (trackedElements.current[1] = el)}>
               <LogoSlider show={show[1]} />
             </div>
-          </div>
+          </VisualPanel>
         </Card>
       </div>
 
       {/* Projects */}
       <div ref={(el) => (sectionRefs.current[3] = el)} className='section bg-bg4 fade-both stack-under' style={{ justifyContent: 'center', paddingBottom: '20vh' }}>
-        <Card style={cardStyle()}>
-          <Box sx={{ p: isMobile ? 2 : 4, backgroundColor: 'rgba(0,0,0,0.15)' }} style={textBoxStyle}>
+        <Card style={cardStyle('autumn')}>
+          <Box sx={{ p: isMobile ? 2 : 4 }} style={textBoxStyle}>
             <Typography textAlign='center' variant='h6'>Projects</Typography>
             <Divider />
             <Typography variant='body2'>
@@ -219,22 +291,27 @@ const Home: React.FunctionComponent = () => {
               Although my professional career leans towards a certain direction, I have a wide variety of interests in the field.
             </Typography>
           </Box>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+          <VisualPanel
+            scene='autumn'
+            label='Latest project'
+            isMobile={isMobile}
+          >
             <Grow in={show[2]} timeout={500}>
               <div ref={(el) => (trackedElements.current[2] = el)}>
                 <ContentPreview
-                  title={projects[0].title}
+                  title={latestProject.title}
                   target='portfolio'
-                  subtitle={projects[0].subtitle}
-                  image={projects[0].image}
-                  color={projects[0].color}
+                  subtitle={latestProject.subtitle}
+                  image={latestProject.image}
+                  color={latestProject.color}
                   onClick={(path: string) => navigate(path)}
-                  progress={5}
+                  progress={LATEST_PROJECT_PROGRESS}
                   showProgress={show[2]}
+                  size={isMobile ? 110 : 140}
                 />
               </div>
             </Grow>
-          </div>
+          </VisualPanel>
         </Card>
       </div>
 

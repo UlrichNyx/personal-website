@@ -15,15 +15,20 @@ export interface Props {
   onClick?: (path: string) => void;
   progress?: number;
   showProgress?: boolean;
+  /** Image diameter in px (defaults to 110) */
+  size?: number;
 }
 
-const IMAGE_SIZE = 110;
+const DEFAULT_IMAGE_SIZE = 110;
 const RING_PAD = 10;
-const SVG_SIZE = IMAGE_SIZE + RING_PAD * 2;
-const RADIUS = SVG_SIZE / 2 - 4;
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 const ContentPreview: React.FunctionComponent<Props> = (props) => {
+  const IMAGE_SIZE = props.size ?? DEFAULT_IMAGE_SIZE;
+  const SVG_SIZE = IMAGE_SIZE + RING_PAD * 2;
+  const RADIUS = SVG_SIZE / 2 - 4;
+  const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+  // Larger previews get room for the full title instead of truncating it
+  const LABEL_WIDTH = props.size !== undefined ? Math.max(SVG_SIZE, 240) : SVG_SIZE;
   const target = props.target ?? '';
   const accent = props.color ?? 'goldenrod';
   const [hovered, setHovered] = React.useState<boolean>(false);
@@ -96,10 +101,10 @@ const ContentPreview: React.FunctionComponent<Props> = (props) => {
         )}
       </div>
 
-      <Typography variant='subtitle2' style={{ color: accent, fontWeight: 'bold', textAlign: 'center', maxWidth: SVG_SIZE, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+      <Typography variant='subtitle2' style={{ color: accent, fontWeight: 'bold', textAlign: 'center', maxWidth: LABEL_WIDTH, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: props.size !== undefined ? 'normal' : 'nowrap' }}>
         {props.title}
       </Typography>
-      <Typography variant='caption' style={{ textAlign: 'center', opacity: 0.6, maxWidth: SVG_SIZE, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+      <Typography variant='caption' style={{ textAlign: 'center', opacity: 0.6, maxWidth: LABEL_WIDTH, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {props.subtitle}
       </Typography>
     </div>
