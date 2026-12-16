@@ -12,6 +12,9 @@ import Image from './Image';
 
 const FADE_MS = 220;
 
+// The slideshow frame is always 16:9. Images that aren't 16:9 are letterboxed, never stretched or cropped.
+const ASPECT_RATIO = '16 / 9';
+
 interface imageType {
   img: string;
   title: string;
@@ -21,7 +24,6 @@ interface imageType {
 interface Props {
   images: imageType[];
   width?: number | string;
-  height?: number | string;
   color?: string;
 }
 
@@ -103,10 +105,18 @@ const ImageSlider: React.FunctionComponent<Props> = (props) => {
               <IconButton onClick={() => changeIndex(index - 1)} style={{ opacity: 0.5, flexShrink: 0 }}>
                 <ChevronLeftIcon />
               </IconButton>
-              <Image
-                src={current.img}
-                style={{ maxWidth: '88vw', maxHeight: '78vh', borderRadius: 6, objectFit: 'contain', display: 'block' }}
-              />
+              <div
+                style={{
+                  // largest 16:9 box that fits in 88vw x 78vh
+                  width: 'min(88vw, calc(78vh * 16 / 9))',
+                  aspectRatio: ASPECT_RATIO,
+                  borderRadius: 6,
+                  overflow: 'hidden',
+                  backgroundColor: 'black',
+                }}
+              >
+                <Image src={current.img} style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
+              </div>
               <IconButton onClick={() => changeIndex(index + 1)} style={{ opacity: 0.5, flexShrink: 0 }}>
                 <ChevronRightIcon />
               </IconButton>
@@ -133,7 +143,8 @@ const ImageSlider: React.FunctionComponent<Props> = (props) => {
           display: 'flex',
           flexDirection: 'column',
           width: props.width ?? '100%',
-          maxWidth: '100%',
+          // cap the 16:9 frame at 70vh tall by limiting its width
+          maxWidth: 'min(100%, calc(70vh * 16 / 9))',
           borderRadius: 8,
           overflow: 'hidden',
           border: '1px solid rgba(255,255,255,0.08)',
@@ -141,17 +152,10 @@ const ImageSlider: React.FunctionComponent<Props> = (props) => {
         }}
       >
         <Fade in={visible} timeout={FADE_MS}>
-          <div style={{ width: '100%', overflow: 'hidden' }}>
+          <div style={{ width: '100%', aspectRatio: ASPECT_RATIO, overflow: 'hidden', backgroundColor: 'black' }}>
             <Image
               src={current.img}
-              style={{
-                width: '100%',
-                height: props.height,
-                maxWidth: '100%',
-                maxHeight: '70vh',
-                display: 'block',
-                objectFit: 'cover',
-              }}
+              style={{ width: '100%', height: '100%', display: 'block', objectFit: 'contain' }}
             />
           </div>
         </Fade>

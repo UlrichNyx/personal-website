@@ -104,7 +104,7 @@ const content = {
         <Typography style={{ lineHeight: 1.8, fontStyle: 'italic', opacity: 0.9 }}>Enjoy the quiet village life while trying to save the world!</Typography>
       </div>
 
-      <ImageSlider images={screenshots} color={Colors.idleYellow} height={360} />
+      <ImageSlider images={screenshots} color={Colors.idleYellow} />
 
       <Typography style={{ opacity: 0.75, lineHeight: 1.7 }}>
         Freedom V1.0 is a game jam submission for Pirate Software Game Jam 14, built in Unity over 2 weeks.

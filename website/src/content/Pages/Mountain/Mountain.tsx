@@ -166,7 +166,7 @@ const content = {
         evenings Wilf asks you questions by the fire; you can tell him the truth or lie, and he remembers what you said.
       </Typography>
 
-      <ImageSlider images={screenshots} color={accent} height={360} />
+      <ImageSlider images={screenshots} color={accent} />
 
       <Typography variant='h6' style={{ color: accent }}>How it was made</Typography>
 
