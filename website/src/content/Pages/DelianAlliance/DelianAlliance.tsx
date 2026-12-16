@@ -1,12 +1,14 @@
 import React from 'react';
 import Typography from '@mui/material/Typography';
 import Colors from '../../../styles/Colors';
-import PublicIcon from '@mui/icons-material/Public';
-import CodeIcon from '@mui/icons-material/Code';
+import TextLink from '../../../comps/TextLink';
+import ExploreIcon from '@mui/icons-material/Explore';
+import FlightIcon from '@mui/icons-material/Flight';
 import SecurityIcon from '@mui/icons-material/Security';
-import StorageIcon from '@mui/icons-material/Storage';
-import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
-import AccountTreeIcon from '@mui/icons-material/AccountTree';
+import CodeIcon from '@mui/icons-material/Code';
+import CloudSyncIcon from '@mui/icons-material/CloudSync';
+
+// Everything on this page is limited to what Delian publishes on https://www.delian.ai
 
 const Stat = ({ label, value, color }: { label: string; value: string; color: string }): JSX.Element => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -56,13 +58,13 @@ const Chip = ({ label, icon, color }: { label: string; icon: React.ReactNode; co
 const HighlightRow = ({
   label,
   color,
-  body,
   icon,
+  children,
 }: {
   label: string;
   color: string;
-  body: string;
   icon: React.ReactNode;
+  children: React.ReactNode;
 }): JSX.Element => (
   <div
     style={{
@@ -81,7 +83,7 @@ const HighlightRow = ({
       </Typography>
     </div>
     <Typography variant='body2' style={{ opacity: 0.65, lineHeight: 1.7 }}>
-      {body}
+      {children}
     </Typography>
   </div>
 );
@@ -92,53 +94,50 @@ const content = {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '3vh', width: '100%' }}>
 
       <div style={{ display: 'flex', flexDirection: 'row', gap: '2vw', flexWrap: 'wrap', alignItems: 'center' }}>
-        <Stat label='Period' value='2024–2025' color={Colors.idleYellow} />
+        <Stat label='Period' value='2024–2026' color={Colors.idleYellow} />
         <StatDivider />
-        <Stat label='Domain' value='Defense Technology' color={Colors.idleYellow} />
-        <StatDivider />
-        <Stat label='Role' value='Full-Stack Developer' color={Colors.hyperlinkBlue} />
-        <StatDivider />
-        <Stat label='Region' value='Europe' color={Colors.onlineGreen} />
+        <Stat label='Domain' value='Defence Technology' color={Colors.idleYellow} />
         <StatDivider />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <Typography variant='caption' style={{ opacity: 0.4, letterSpacing: 1 }}>FOCUS</Typography>
+          <Typography variant='caption' style={{ opacity: 0.4, letterSpacing: 1 }}>ROLE</Typography>
           <div style={{ display: 'flex', flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
-            <Chip label='Security-First' icon={<SecurityIcon fontSize='inherit' />} color={Colors.idleYellow} />
-            <Chip label='Auditability' icon={<VerifiedUserIcon fontSize='inherit' />} color={Colors.idleYellow} />
-            <Chip label='Full-Stack' icon={<AccountTreeIcon fontSize='inherit' />} color={Colors.idleYellow} />
+            <Chip label='Full-Stack' icon={<CodeIcon fontSize='inherit' />} color={Colors.hyperlinkBlue} />
+            <Chip label='Cybersecurity' icon={<SecurityIcon fontSize='inherit' />} color={Colors.hyperlinkBlue} />
+            <Chip label='DevOps' icon={<CloudSyncIcon fontSize='inherit' />} color={Colors.hyperlinkBlue} />
           </div>
         </div>
       </div>
 
       <Typography style={{ opacity: 0.75, lineHeight: 1.7 }}>
-        The Delian Alliance is a defense technology initiative focused on building sovereign, scalable
-        software infrastructure for European security contexts. Named after the ancient Athenian-led
-        alliance that pooled resources across city-states to maintain collective strength, the modern
-        Delian Alliance applies the same principle to software: shared capability, distributed
-        resilience, and a firm belief that European defense cannot afford to depend on systems it does
-        not own.
+        Delian Alliance Industries is a European defence technology company building autonomous
+        systems that can navigate without satellite positioning (GNSS-denied navigation), serving NATO,
+        EU, UK and Ukrainian customers across defence, border and civil protection.
       </Typography>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5vh' }}>
-        <HighlightRow
-          label='Context'
-          color={Colors.idleYellow}
-          icon={<PublicIcon fontSize='small' />}
-          body='The geopolitical landscape of the mid-2020s made the question of European technological sovereignty impossible to ignore. Critical defense systems running on foreign cloud infrastructure, procurement cycles measured in decades, and a software talent pipeline that historically flowed toward consumer tech rather than defense — these were the problems the Delian Alliance was built to address.'
-        />
-        <HighlightRow
-          label='Technical Work'
-          color={Colors.hyperlinkBlue}
-          icon={<CodeIcon fontSize='small' />}
-          body='Contributions spanned full-stack development with a focus on reliability, auditability, and security-first architecture. The stack was deliberately conservative — proven technologies over novel ones, explicit data flows over implicit magic, and a documentation culture that assumed the next developer would have no context whatsoever. Work included building internal tooling for operational data pipelines, designing access-control systems with fine-grained audit logging, and contributing to front-end interfaces that needed to function clearly under high-stress operational conditions.'
-        />
-        <HighlightRow
-          label='Why It Matters'
-          color={Colors.dndRed}
-          icon={<SecurityIcon fontSize='small' />}
-          body='Most software has a low floor for failure. A bug in a consumer app produces a bad user experience. In defense contexts, the tolerance for ambiguity, inconsistency, or unexpected behaviour is orders of magnitude lower. Working in this environment produced a permanent shift in how software quality is approached — not as a nice-to-have, but as the baseline expectation from the first line of code.'
-        />
+        <HighlightRow label='The Mission' color={Colors.idleYellow} icon={<ExploreIcon fontSize='small' />}>
+          For decades satellite navigation was treated as free and always available. The war in
+          Ukraine showed that jamming and spoofing can take it away. Delian&apos;s goal is to make
+          GNSS-denied navigation proven at scale and affordable, measured by real operational use
+          rather than test ranges and announcements.
+        </HighlightRow>
+        <HighlightRow label='Osiris' color={Colors.dndRed} icon={<FlightIcon fontSize='small' />}>
+          Delian&apos;s flagship product: GNSS-denied navigation for UAVs. It is built in Europe,
+          proven in Ukraine with thousands of kilometres flown under active jamming and spoofing,
+          and designed to be cheap enough to be used at scale.
+        </HighlightRow>
+        <HighlightRow label='My Role' color={Colors.hyperlinkBlue} icon={<CodeIcon fontSize='small' />}>
+          I worked across full-stack development, cybersecurity and DevOps, helping build and keep
+          secure the software and infrastructure behind the team&apos;s work.
+        </HighlightRow>
       </div>
+
+      <Typography variant='body2' style={{ opacity: 0.6 }}>
+        Learn more at{' '}
+        <TextLink url='https://www.delian.ai' color={Colors.idleYellow}>
+          delian.ai
+        </TextLink>
+      </Typography>
 
     </div>
   ),

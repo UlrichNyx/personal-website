@@ -28,6 +28,16 @@ export interface ProjectProps {
 
 export const projects: ProjectProps[] = [
   {
+    title: 'Delian Alliance',
+    subtitle: 'Defence Tech for Europe',
+    date: '2024-2026',
+    image: Delian,
+    color: Colors.idleYellow,
+    tags: [tags[1], tags[2]],
+    backgroundColor: Colors.vsAlmostBlack,
+  },
+
+  {
     title: 'The Mountain of No Return',
     subtitle: 'PS1-style Horror Game',
     date: '2026',
