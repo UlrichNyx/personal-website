@@ -15,6 +15,7 @@ import TheLibrary from './Pages/TheLibrary/TheLibrary';
 import Symbiotic from './Pages/Symbiotic/Symbiotic';
 import PirateSWGJ14 from './Pages/PirateSWGJ14/PirateSWGJ14';
 import DelianAlliance from './Pages/DelianAlliance/DelianAlliance';
+import Mountain from './Pages/Mountain/Mountain';
 
 export const pages = {
   'University of Southampton': University,
@@ -34,6 +35,7 @@ export const pages = {
   Symbiotic,
   'Pirate SW GJ 14': PirateSWGJ14,
   'Delian Alliance': DelianAlliance,
+  'The Mountain of No Return': Mountain,
 
   // 'Recollections of a Drowned Mind': Recollections,
 };

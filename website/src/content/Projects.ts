@@ -14,6 +14,7 @@ import Delian from '../assets/delian_logo.jpeg';
 import PirateSoftware from '../assets/pirate_software.jpg';
 import website from '../assets/pwebsite/bedroom.gif';
 import kanagawa from '../assets/recollections/kanagawa.jpeg';
+import Mountain from '../assets/mountain/icon.jpg';
 
 export interface ProjectProps {
   title: string;
@@ -26,6 +27,15 @@ export interface ProjectProps {
 }
 
 export const projects: ProjectProps[] = [
+  {
+    title: 'The Mountain of No Return',
+    subtitle: 'PS1-style Horror Game',
+    date: '2026',
+    image: Mountain,
+    color: Colors.dndRed,
+    tags: [tags[0], tags[2]],
+    backgroundColor: Colors.vsBlack,
+  },
 
   {
   title: 'Am I Challenger Yet',
