@@ -10,6 +10,48 @@ import CloudSyncIcon from '@mui/icons-material/CloudSync';
 
 // Everything on this page is limited to what Delian publishes on https://www.delian.ai
 
+// Live view of the animated Osiris hero from Delian's homepage. Their site is framed
+// as-is (nothing is copied or rehosted here) and cropped to just the animation.
+const OSIRIS_VIEW_URL = 'https://www.delian.ai';
+const HEADER_CROP = 70; // px of their site header hidden above the frame
+const FOOTER_CROP = 320; // px of their hero title/button hidden below the frame
+
+const OsirisView = (): JSX.Element => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <div
+      style={{
+        position: 'relative',
+        width: '100%',
+        paddingTop: '56.25%',
+        borderRadius: 6,
+        overflow: 'hidden',
+        backgroundColor: Colors.black,
+        border: `1px solid ${Colors.dndRed}40`,
+      }}
+    >
+      <iframe
+        src={OSIRIS_VIEW_URL}
+        title='Osiris navigation view from delian.ai'
+        loading='lazy'
+        scrolling='no'
+        tabIndex={-1}
+        style={{
+          position: 'absolute',
+          left: 0,
+          top: -HEADER_CROP,
+          width: '100%',
+          height: `calc(100% + ${HEADER_CROP + FOOTER_CROP}px)`,
+          border: 'none',
+          pointerEvents: 'none',
+        }}
+      />
+    </div>
+    <Typography variant='caption' style={{ opacity: 0.4, textAlign: 'right' }}>
+      Live from delian.ai
+    </Typography>
+  </div>
+);
+
 const Stat = ({ label, value, color }: { label: string; value: string; color: string }): JSX.Element => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
     <Typography variant='caption' style={{ opacity: 0.4, letterSpacing: 1 }}>
@@ -126,6 +168,7 @@ const content = {
           proven in Ukraine with thousands of kilometres flown under active jamming and spoofing,
           and designed to be cheap enough to be used at scale.
         </HighlightRow>
+        <OsirisView />
         <HighlightRow label='My Role' color={Colors.hyperlinkBlue} icon={<CodeIcon fontSize='small' />}>
           I worked across full-stack development, cybersecurity and DevOps, helping build and keep
           secure the software and infrastructure behind the team&apos;s work.
